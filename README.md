@@ -94,6 +94,22 @@ puts request.current_state_name
 # => "LADEN"
 ```
 
+To get the voltage, the current and the frequency from the grid meter, use the extended request. It asks the SENEC device for some more values, so use it only when you need them:
+
+```ruby
+request = Senec::Local::Request.new(connection:, body: Senec::Local::GRID_METER_REQUEST)
+
+puts "Grid voltage: [ #{request.grid_voltage.join(', ')} ] V"
+puts "Grid current: [ #{request.grid_current.join(', ')} ] A"
+puts "Grid frequency: #{request.grid_frequency} Hz"
+
+# Example result:
+#
+# Grid voltage: [ 235.9, 236.3, 234.9 ] V
+# Grid current: [ 7.06, 7.34, 9.95 ] A
+# Grid frequency: 50.09 Hz
+```
+
 The state names are extracted from the JavaScript source code returned by the SENEC web interface.
 
 ## Development

@@ -11,6 +11,14 @@ RSpec.describe Senec::Local::Value do
       it { is_expected.to eq(254.5) }
     end
 
+    context 'when fl with precision' do
+      subject(:decoded) { value.decoded(precision: 2) }
+
+      let(:data) { 'fl_42485C29' }
+
+      it { is_expected.to eq(50.09) }
+    end
+
     context 'when i3' do
       let(:data) { 'i3_00000078' }
 

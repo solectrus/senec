@@ -8,10 +8,10 @@ module Senec
 
       attr_reader :prefix, :value, :raw
 
-      def decoded
+      def decoded(precision: 1)
         case prefix
         when 'fl'
-          decoded_float(value)
+          decoded_float(value, precision)
         when 'i3', 'u1', 'u3', 'u6', 'u8'
           decoded_int(value)
         when 'st'
@@ -31,8 +31,8 @@ module Senec
       PREFIXES = %w[fl i3 u1 u3 u6 u8 st].freeze
       private_constant :PREFIXES
 
-      def decoded_float(hex)
-        ["0x#{hex}".to_i(16)].pack('L').unpack1('F').round(1)
+      def decoded_float(hex, precision)
+        ["0x#{hex}".to_i(16)].pack('L').unpack1('F').round(precision)
       end
 
       def decoded_int(hex)

@@ -1,0 +1,37 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://senec/lala.cgi
+    body:
+      encoding: UTF-8
+      string: '{"ENERGY":{"STAT_STATE":"","GUI_BAT_DATA_CURRENT":"","GUI_BAT_DATA_FUEL_CHARGE":"","GUI_BAT_DATA_POWER":"","GUI_BAT_DATA_VOLTAGE":"","GUI_GRID_POW":"","GUI_HOUSE_POW":"","GUI_INVERTER_POWER":"","STAT_HOURS_OF_OPERATION":""},"WIZARD":{"APPLICATION_VERSION":""},"RTC":{"UTC_OFFSET":"","WEB_TIME":""},"PV1":{"MPP_POWER":"","POWER_RATIO":""},"TEMPMEASURE":{"CASE_TEMP":""},"WALLBOX":{"APPARENT_CHARGING_POWER":"","EV_CONNECTED":""},"PM1OBJ1":{"FREQ":"","U_AC":"","I_AC":""}}'
+    headers:
+      Connection:
+      - keep-alive
+      User-Agent:
+      - Faraday v2.10.1
+      Content-Type:
+      - application/x-www-form-urlencoded; charset=UTF-8
+      Accept:
+      - application/json, text/javascript, */*; q=0.01
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      server:
+      - nginx/1.17.7
+      date:
+      - Fri, 23 Aug 2024 10:11:17 GMT
+      content-type:
+      - application/json; charset=utf-8
+      transfer-encoding:
+      - chunked
+      connection:
+      - keep-alive
+    body:
+      encoding: UTF-8
+      string: '{"ENERGY":{"STAT_STATE":"u8_38","GUI_BAT_DATA_CURRENT":"fl_411D1EB8","GUI_BAT_DATA_FUEL_CHARGE":"fl_42835029","GUI_BAT_DATA_POWER":"fl_4404601F","GUI_BAT_DATA_VOLTAGE":"fl_4257AE14","GUI_GRID_POW":"fl_C5C80214","GUI_HOUSE_POW":"fl_44365B10","GUI_INVERTER_POWER":"fl_45EF597A","STAT_HOURS_OF_OPERATION":"u3_0000803D"},"WIZARD":{"APPLICATION_VERSION":"st_0826"},"RTC":{"UTC_OFFSET":"i3_00000078","WEB_TIME":"u3_66C87C67"},"PV1":{"MPP_POWER":["fl_456F667C","fl_00000000","fl_456F4C78"],"POWER_RATIO":"fl_42C80000"},"TEMPMEASURE":{"CASE_TEMP":"fl_420A1EC6"},"WALLBOX":{"APPARENT_CHARGING_POWER":["fl_00000000","fl_00000000","fl_00000000","fl_00000000"],"EV_CONNECTED":["u8_00","u8_00","u8_00","u8_00"]},"PM1OBJ1":{"FREQ":"fl_42485C29","U_AC":["fl_436BE667","fl_436C4CCD","fl_436AE667"],"I_AC":["fl_40E1EB85","fl_40EAE147","fl_411F3333"]}}'
+  recorded_at: Fri, 23 Aug 2024 10:11:17 GMT
+recorded_with: VCR 6.3.1

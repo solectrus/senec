@@ -53,6 +53,18 @@ module Senec
         get('ENERGY', 'GUI_GRID_POW')
       end
 
+      def grid_voltage
+        get('PM1OBJ1', 'U_AC')
+      end
+
+      def grid_current
+        get('PM1OBJ1', 'I_AC', precision: 2)
+      end
+
+      def grid_frequency
+        get('PM1OBJ1', 'FREQ', precision: 2)
+      end
+
       def ev_connected
         get('WALLBOX', 'EV_CONNECTED')
       end
@@ -90,17 +102,17 @@ module Senec
         raw_response.env[:duration]
       end
 
-      def get(*keys)
+      def get(*keys, precision: 1)
         return unless parsed_response
 
         value = parsed_response.dig(*keys)
 
         if value.is_a?(Array)
           value.map do |v|
-            Value.new(v).decoded
+            Value.new(v).decoded(precision:)
           end
         elsif value
-          Value.new(value).decoded
+          Value.new(value).decoded(precision:)
         else
           raise Error, "Value missing for #{keys.join('.')}"
         end

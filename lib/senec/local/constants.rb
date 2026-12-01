@@ -34,6 +34,16 @@ module Senec
       }
     }.freeze
 
+    # Basic request plus the grid meter. Opt-in, to keep the load on the
+    # SENEC device unchanged for everyone who does not need these values.
+    GRID_METER_REQUEST = BASIC_REQUEST.merge(
+      PM1OBJ1: {                          # Grid meter at the house connection
+        FREQ: '',                         # Grid frequency (Hz)
+        U_AC: '',                         # List: Voltage per phase (V)
+        I_AC: ''                          # List: Current per phase (A)
+      },
+    ).freeze
+
     SAFETY_CHARGE = {
       ENERGY: {
         SAFE_CHARGE_FORCE: 'u8_01',

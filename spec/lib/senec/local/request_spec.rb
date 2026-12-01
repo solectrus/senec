@@ -61,6 +61,12 @@ RSpec.describe Senec::Local::Request do
       it { is_expected.to be_a(Float) }
     end
 
+    describe '#grid_voltage' do
+      it 'is not part of the basic request' do
+        expect { request.grid_voltage }.to raise_error(Senec::Local::Error, 'Value missing for PM1OBJ1.U_AC')
+      end
+    end
+
     describe '#ev_connected' do
       subject { request.ev_connected }
 
@@ -106,6 +112,34 @@ RSpec.describe Senec::Local::Request do
 
     describe '#response_duration' do
       subject { request.response_duration }
+
+      it { is_expected.to be_a(Float) }
+    end
+  end
+
+  context 'with the grid meter request', vcr: 'local/request-grid-meter' do
+    subject(:request) { described_class.new(connection:, body: Senec::Local::GRID_METER_REQUEST) }
+
+    describe '#grid_voltage' do
+      subject { request.grid_voltage }
+
+      it { is_expected.to eq([235.9, 236.3, 234.9]) }
+    end
+
+    describe '#grid_current' do
+      subject { request.grid_current }
+
+      it { is_expected.to eq([7.06, 7.34, 9.95]) }
+    end
+
+    describe '#grid_frequency' do
+      subject { request.grid_frequency }
+
+      it { is_expected.to eq(50.09) }
+    end
+
+    describe '#house_power' do
+      subject { request.house_power }
 
       it { is_expected.to be_a(Float) }
     end
