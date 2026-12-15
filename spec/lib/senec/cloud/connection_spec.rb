@@ -272,6 +272,36 @@ RSpec.describe Senec::Cloud::Connection, :cloud, :vcr do
     end
   end
 
+  describe 'User-Agent of API requests', vcr: false do
+    let(:connection) { described_class.new(username:, password:, user_agent: 'MyApp/1.0') }
+    let(:headers) { { 'User-Agent' => 'SENEC.App (com.senecapp) MyApp/1.0' } }
+
+    before do
+      client = OAuth2::Client.new('client-id', nil, site: 'https://sso.senec.com')
+      token = OAuth2::AccessToken.new(client, 'token', expires_in: 300)
+      connection.instance_variable_set(:@oauth_token, token)
+    end
+
+    # Using stub_request turns VCR off, but the following examples need it
+    after { VCR.turn_on! }
+
+    it 'is sent with GET requests' do
+      request = stub_request(:get, "#{Senec::Cloud::SYSTEMS_HOST}/systems/api/v1")
+                .with(headers:).to_return(body: '[]')
+
+      expect(connection.systems).to eq([])
+      expect(request).to have_been_requested
+    end
+
+    it 'is sent with POST requests' do
+      request = stub_request(:post, "#{Senec::Cloud::WALLBOX_HOST}/wallbox/api/v1/systems/wallboxes/search")
+                .with(headers: headers.merge('Content-Type' => 'application/json')).to_return(body: '[]')
+
+      expect(connection.wallbox_search(1)).to eq([])
+      expect(request).to have_been_requested
+    end
+  end
+
   describe 'token refresh behavior' do
     subject(:response) { connection.systems }
 

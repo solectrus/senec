@@ -17,6 +17,10 @@ module Senec
     class Connection
       DEFAULT_USER_AGENT = "ruby-senec/#{Senec::VERSION} (+https://github.com/solectrus/senec)".freeze
 
+      # Since 2026-12-14 the App API responds with "401 Unauthorized" if the
+      # User-Agent does not look like the one of the SENEC app.
+      API_USER_AGENT_PREFIX = 'SENEC.App (com.senecapp)'.freeze
+
       def initialize(username:, password:, user_agent: DEFAULT_USER_AGENT, totp_uri: nil)
         @username = username
         @password = password
@@ -226,7 +230,7 @@ module Senec
       def get(url)
         ensure_token_valid!
 
-        response = oauth_token.get(url)
+        response = oauth_token.get(url, headers: api_headers)
         JSON.parse(response.body)
       rescue StandardError => e
         # simplecov:disable
@@ -241,7 +245,7 @@ module Senec
         response = oauth_token.post(
           url,
           body: data.to_json,
-          headers: { 'Content-Type' => 'application/json' },
+          headers: api_headers.merge('Content-Type' => 'application/json'),
         )
 
         JSON.parse(response.body)
@@ -250,6 +254,10 @@ module Senec
         warn "API error: #{e.message}"
         nil
         # simplecov:enable
+      end
+
+      def api_headers
+        { 'User-Agent' => "#{API_USER_AGENT_PREFIX} #{user_agent}" }
       end
 
       def http_request(method, url, data: nil)
