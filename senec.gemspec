@@ -26,11 +26,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'oauth2'
   spec.add_dependency 'rotp'
 
-  spec.files = Dir.glob('**/*', File::FNM_DOTMATCH).grep_v(
-    %r{\A(?:\.git/|\.github/|bin/|test/|spec/|features/|Gemfile|\.qlty/|#{Regexp.escape(File.basename(__FILE__))})},
-  ).select { |f| File.file?(f) }
+  # Only ship what is needed at runtime
+  spec.files = Dir['lib/**/*.rb', 'README.md', 'LICENSE']
 
-  spec.bindir        = 'exe'
-  spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 end
