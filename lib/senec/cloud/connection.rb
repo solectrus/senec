@@ -1,3 +1,4 @@
+require 'securerandom'
 require 'oauth2'
 require 'rotp'
 
